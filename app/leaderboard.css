@@ -1,0 +1,273 @@
+/* Color Variables */
+:root {
+  --ice-blue: #D6E6F3;
+  --deep-navy: #000926;
+  --sapphire: #0F52BA;
+  --powder-blue: #A6C5D7;
+  --white: #FFFFFF;
+  --dark-navy: #0a0f2c;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: var(--ice-blue);
+}
+
+/* Leaderboard Section */
+.leaderboard-section {
+  width: 100%;
+  background-color: var(--ice-blue);
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.section-content {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--deep-navy);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--deep-navy);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Leaderboard Card */
+.leaderboard-card {
+  width: calc(100% + 250px);
+  height: 500px;
+  background-color: var(--deep-navy);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  margin-top: 100px;
+  flex-direction: column;
+}
+
+/* Table Styles */
+.table-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 60px 1fr 80px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(166, 197, 215, 0.2);
+  margin-bottom: 8px;
+}
+
+.table-header .col {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--powder-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.table-body {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  gap: 5px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 80px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.table-row:hover:not(.highlighted) {
+  background-color: rgba(15, 82, 186, 0.1);
+  transform: translateX(4px);
+}
+
+.table-row.highlighted {
+  background: linear-gradient(90deg, var(--sapphire) 0%, rgba(15, 82, 186, 0.8) 100%);
+  box-shadow: 0 8px 24px rgba(15, 82, 186, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.table-row.highlighted .col {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Table Columns */
+.col {
+  font-size: 14px;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.rank-col {
+  text-align: left;
+}
+
+.player-col {
+  text-align: left;
+}
+
+.rp-col {
+  text-align: right;
+}
+
+/* Player Info */
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.table-row:hover .player-avatar {
+  transform: scale(1.1);
+}
+
+.player-name {
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* Card Footer */
+.card-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(166, 197, 215, 0.2);
+}
+
+.view-full-link {
+  font-size: 13px;
+  color: var(--dark-navy);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.view-full-link:hover {
+  color: var(--sapphire);
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .leaderboard-section {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+
+  .leaderboard-card {
+    width: 90%;
+    padding: 24px;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 50px 1fr 70px;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .player-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .table-header .col,
+  .col {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .leaderboard-section {
+    padding: 40px 16px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+  }
+
+  .leaderboard-card {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 45px 1fr 60px;
+    gap: 8px;
+    padding: 12px 12px;
+  }
+
+  .player-avatar {
+    width: 24px;
+    height: 24px;
+  }
+
+  .col {
+    font-size: 11px;
+  }
+}
